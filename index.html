@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10231d">
+<meta name="description" content="GRIT 90 DAYS — personal growth dashboard, works offline">
+<link rel="manifest" href="manifest.webmanifest">
+<title>GRIT 90 DAYS</title>
+<style>
+:root{--bg:#f3f5f1;--card:#fff;--ink:#17251f;--muted:#68766e;--green:#1d7654;--line:#e2e8e2;--soft:#e8f2eb;--gold:#d5a34b;--red:#bd5c55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif}
+header{background:#10231d;color:#fff;padding:22px 18px 25px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}.tag{font-size:11px;letter-spacing:1.5px;color:#b9d6c6}
+h1{font-size:26px;margin:10px 0 3px}header p{margin:0;color:#c5d4cb;font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:14px 14px 92px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-2px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px}
+.stat b{font-size:23px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.card{margin-top:12px}.section{font-weight:750;font-size:16px;margin:0 0 11px}
+.progress{height:9px;background:#e7ece7;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green);width:0}
+.muted{color:var(--muted);font-size:12px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.daytitle{font-size:22px;font-weight:800}.phase{font-size:12px;color:var(--green);font-weight:700;background:var(--soft);padding:5px 9px;border-radius:30px}
+.task{display:flex;gap:11px;padding:12px 0;border-top:1px solid var(--line);align-items:flex-start}
+.task:first-of-type{border-top:0}.task input{width:21px;height:21px;accent-color:var(--green);margin-top:2px}
+.task strong{font-size:14px;display:block}.task small{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:12px;padding:11px 14px;font-weight:700;font-size:13px;background:var(--green);color:#fff}
+button.secondary{background:var(--soft);color:var(--green)}button.ghost{background:#f1f3f0;color:var(--ink)}
+button.danger{background:#faeae8;color:#9e3932}
+input,textarea,select{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;width:100%;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:3px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{background:transparent;color:var(--muted);flex:1;max-width:150px;padding:8px 3px;font-size:11px}.tabs button.active{background:var(--soft);color:var(--green)}
+.page{display:none}.page.active{display:block}.quote{font-size:15px;line-height:1.7;font-weight:650;text-align:center;padding:12px}
+.weekrow{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;font-size:13px}
+.note{background:#fff8e9;border-radius:12px;padding:11px;color:#72551e;font-size:12px;line-height:1.6}
+label{display:block;font-size:12px;color:var(--muted);margin:9px 0 5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hidden{display:none!important}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><span class="tag">PERSONAL GROWTH SYSTEM</span><span style="font-size:12px">✦ OFFLINE READY</span></div>
+ <h1>GRIT 90 DAYS</h1>
+ <p>เริ่มเล็ก ๆ ทำต่อเนื่อง แล้วชีวิตจะค่อย ๆ เปลี่ยน</p>
+</header>
+<main class="wrap">
+ <section id="dashboard" class="page active">
+  <div class="grid">
+   <div class="stat"><b id="dayNum">1/90</b><span>วันที่ของแผน</span></div>
+   <div class="stat"><b id="streak">0</b><span>วันต่อเนื่อง*</span></div>
+   <div class="stat"><b id="totalRate">0%</b><span>ทำภารกิจสะสม</span></div>
+  </div>
+  <div class="card">
+   <div class="row"><div><div class="muted">TODAY'S FOCUS</div><div class="daytitle" id="todayLabel">DAY 01</div></div><span class="phase" id="phaseLabel">RESET</span></div>
+   <p class="muted" id="dateLabel"></p>
+   <div class="progress"><i id="todayBar"></i></div>
+   <p class="muted" id="todayCount">0 จาก 5 ภารกิจ</p>
+   <div id="todayTasks"></div>
+  </div>
+  <div class="card">
+   <div class="section">คำมั่นสัญญาของฉัน</div>
+   <div class="quote">“ผมจะเริ่มจากสิ่งเล็ก ๆ และทำมันอย่างต่อเนื่อง”</div>
+   <p class="muted" style="text-align:center">วันที่พลาดไม่ใช่จุดจบ กลับมาเริ่มใหม่ในวันถัดไป</p>
+  </div>
+  <div class="card">
+   <div class="section">บันทึกวันนี้</div>
+   <label>วันนี้อะไรทำได้ดี?</label><textarea id="good" placeholder="เขียนสั้น ๆ ก็ได้..."></textarea>
+   <label>อะไรทำให้ลงมือยาก?</label><textarea id="hard" placeholder="สังเกตโดยไม่ตัดสินตัวเอง..."></textarea>
+   <label>สิ่งสำคัญหนึ่งอย่างสำหรับพรุ่งนี้</label><input id="tomorrow" placeholder="เช่น เดิน 10 นาที">
+   <div class="actions"><button onclick="saveJournal()">บันทึกวันนี้</button><span id="saveMsg" class="muted" style="align-self:center"></span></div>
+  </div>
+ </section>
+ <section id="plan" class="page">
+  <div class="card">
+   <div class="section">แผนพัฒนา 90 วัน</div>
+   <div class="weekrow"><b>วันที่ 1–30 · RESET</b><span>ฟื้นฟูพื้นฐานชีวิต</span></div>
+   <p class="muted">การนอน สุขภาพ ลดโซเชียล ฝึกเริ่มต้น และบันทึกการเงิน</p>
+   <div class="weekrow"><b>วันที่ 31–60 · BUILD</b><span>สร้างทักษะ</span></div>
+   <p class="muted">เรียนรู้ AI ภาษาอังกฤษ และเริ่มผลิตผลงานออนไลน์</p>
+   <div class="weekrow"><b>วันที่ 61–90 · GROW</b><span>สร้างระบบ</span></div>
+   <p class="muted">วิเคราะห์ผลงาน ทดลองตลาด และวางระบบที่ทำต่อได้</p>
+  </div>
+  <div class="card">
+   <div class="section">เป้าหมายหลัก</div>
+   <div class="task"><span>✓</span><div><strong>สุขภาพ</strong><small>ดูแลพลังงานและออกกำลังกายสม่ำเสมอ</small></div></div>
+   <div class="task"><span>✓</span><div><strong>วินัย</strong><small>รักษาคำสัญญาเล็ก ๆ กับตัวเอง</small></div></div>
+   <div class="task"><span>✓</span><div><strong>การเงิน</strong><small>รู้รายรับ รายจ่าย และจัดการหนี้</small></div></div>
+   <div class="task"><span>✓</span><div><strong>ธุรกิจ</strong><small>สร้างผลงานออนไลน์จริงด้วย AI เป็นเครื่องมือ</small></div></div>
+  </div>
+  <div class="card">
+   <div class="section">กฎ GRIT</div>
+   <p class="muted" style="line-height:1.9">1. เริ่มเพียง 2 นาทีเมื่อไม่อยากทำ<br>2. ทำสิ่งสำคัญก่อนความบันเทิง<br>3. พลาดได้ แต่กลับมาเริ่มใหม่<br>4. ลดขนาดงานได้ ไม่จำเป็นต้องฝืน<br>5. วัดจากการลงมือ ไม่ใช่อารมณ์</p>
+  </div>
+ </section>
+ <section id="history" class="page">
+  <div class="card">
+   <div class="section">สรุปความสม่ำเสมอ</div>
+   <div class="grid">
+    <div class="stat"><b id="doneDays">0</b><span>วันที่มีภารกิจสำเร็จ</span></div>
+    <div class="stat"><b id="doneTasks">0</b><span>ภารกิจที่ทำสำเร็จ</span></div>
+    <div class="stat"><b id="bestDay">0/5</b><span>วันที่ทำได้มากที่สุด</span></div>
+   </div>
+   <div id="historyList" style="margin-top:12px"></div>
+  </div>
+ </section>
+ <section id="settings" class="page">
+  <div class="card">
+   <div class="section">ตั้งค่าแผน</div>
+   <label>วันที่เริ่มต้น (เลือกวันแรกของแผน)</label><input id="startDate" type="date">
+   <div class="actions"><button onclick="changeStart()">บันทึกวันเริ่มต้น</button></div>
+   <p class="muted">เปลี่ยนวันเริ่มต้นแล้วข้อมูลการทำภารกิจเดิมจะยังอยู่</p>
+  </div>
+  <div class="card">
+   <div class="section">สำรองข้อมูล</div>
+   <p class="muted">ข้อมูลถูกเก็บไว้ในโทรศัพท์เครื่องนี้ ดาวน์โหลดไฟล์สำรองไว้เป็นระยะ</p>
+   <div class="actions"><button onclick="exportData()">ส่งออกข้อมูล</button><button class="secondary" onclick="document.getElementById('importFile').click()">นำเข้าข้อมูล</button><input class="hidden" id="importFile" type="file" accept="application/json" onchange="importData(event)"></div>
+  </div>
+  <div class="card">
+   <div class="section">รีเซ็ตข้อมูล</div>
+   <p class="muted">การรีเซ็ตจะลบประวัติภารกิจและบันทึกทั้งหมด</p>
+   <button class="danger" onclick="resetData()">ลบข้อมูลทั้งหมด</button>
+  </div>
+  <div class="note">ใช้งานออฟไลน์ได้หลังติดตั้งและเปิดแอปอย่างน้อยหนึ่งครั้งขณะออนไลน์ ข้อมูลจะอยู่ในเบราว์เซอร์ของเครื่องนี้ ควรสำรองข้อมูลเป็นระยะ</div>
+ </section>
+</main>
+<nav class="tabs">
+ <button class="active" data-tab="dashboard" onclick="showTab('dashboard',this)">⌂<br>วันนี้</button>
+ <button data-tab="plan" onclick="showTab('plan',this)">▤<br>แผน 90 วัน</button>
+ <button data-tab="history" onclick="showTab('history',this)">▥<br>สถิติ</button>
+ <button data-tab="settings" onclick="showTab('settings',this)">⚙<br>ตั้งค่า</button>
+</nav>
+<script>
+const KEY='grit90_v1';
+const taskDefs=[
+ ['ดูแลการนอนและตื่นตามเวลาที่เหมาะสม','รักษาจังหวะชีวิต ไม่ต้องฝืนอดนอน'],
+ ['เดินหรือยืดเหยียดร่างกาย','เริ่มจาก 5–20 นาทีตามกำลัง'],
+ ['เรียนรู้ทักษะ 5–15 นาที','เลือก AI หรือภาษาอังกฤษ'],
+ ['ทำงานสร้างรายได้ 10–25 นาที','ทำผลงานจริงทีละขั้น'],
+ ['บันทึกการเงินและทบทวนวัน','จดรายจ่ายและสิ่งที่เรียนรู้']
+];
+let data=load();
+function localDate(d=new Date()){let x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10)}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{start:'2026-11-29',days:{},journal:{}}}catch(e){return {start:'2026-11-29',days:{},journal:{}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function dayIndex(){let a=new Date(data.start+'T00:00:00'),b=new Date(localDate()+'T00:00:00');return Math.max(1,Math.min(90,Math.floor((b-a)/86400000)+1))}
+function dateFor(n){let d=new Date(data.start+'T00:00:00');d.setDate(d.getDate()+n-1);return localDate(d)}
+function phase(n){return n<=30?'RESET':n<=60?'BUILD':'GROW'}
+function tasksFor(n){if(n===1)return [['จัดที่นอนและพื้นที่รอบตัว','เริ่มจากสิ่งเล็ก ๆ 2–3 นาที'],['เดินหรือยืดเหยียดร่างกาย','ขยับร่างกาย 5 นาที'],['พักจากโซเชียลโดยไม่มีจุดหมาย','พักหน้าจออย่างน้อย 30 นาที'],['เขียนเป้าหมาย 3 ข้อสำหรับพรุ่งนี้','เลือกสิ่งสำคัญและทำได้จริง'],['เตรียมตัวนอนให้เพียงพอ','ให้ความสำคัญกับการพักผ่อน']];if(n===2)return [['จัดพื้นที่ 2 นาที','เริ่มก่อนคิดมาก'],['เดินหรือยืดเหยียด 5 นาที','ไม่ต้องฝืน'],['เรียนรู้สิ่งใหม่ 5 นาที','AI หรือภาษาอังกฤษ'],['ทำงานสำคัญ 10 นาที','เริ่มหนึ่งขั้นตอน'],['เขียนบันทึกก่อนนอน','อะไรทำให้เริ่มยาก?']];return taskDefs}
+function render(){
+ let n=dayIndex(),key=dateFor(n),arr=data.days[key]||[];
+ document.getElementById('dayNum').textContent=n+'/90';document.getElementById('todayLabel').textContent='DAY '+String(n).padStart(2,'0');
+ document.getElementById('phaseLabel').textContent=phase(n);document.getElementById('dateLabel').textContent=new Date(key+'T00:00:00').toLocaleDateString('th-TH',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ let tasks=tasksFor(n);document.getElementById('todayTasks').innerHTML=tasks.map((t,i)=>`<label class="task"><input type="checkbox" ${arr.includes(i)?'checked':''} onchange="toggleTask('${key}',${i},this.checked)"><span><strong>${t[0]}</strong><small>${t[1]}</small></span></label>`).join('');
+ document.getElementById('todayBar').style.width=(arr.length/5*100)+'%';document.getElementById('todayCount').textContent=arr.length+' จาก 5 ภารกิจ';
+ let all=Object.values(data.days).reduce((s,a)=>s+a.length,0),dates=Object.keys(data.days).filter(k=>data.days[k].length>0);
+ document.getElementById('totalRate').textContent=Math.round(all/(Math.max(1,n)*5)*100)+'%';document.getElementById('doneDays').textContent=dates.length;document.getElementById('doneTasks').textContent=all;
+ document.getElementById('bestDay').textContent=Math.max(0,...Object.values(data.days).map(a=>a.length))+'/5';
+ let streak=0;for(let i=n;i>=1;i--){let k=dateFor(i);if((data.days[k]||[]).length>0)streak++;else break}document.getElementById('streak').textContent=streak;
+ let j=data.journal[key]||{};['good','hard','tomorrow'].forEach(id=>document.getElementById(id).value=j[id]||'');
+ document.getElementById('startDate').value=data.start;
+ let list=Object.keys(data.days).sort().reverse().slice(0,30);
+ document.getElementById('historyList').innerHTML=list.length?list.map(k=>`<div class="weekrow"><span>${new Date(k+'T00:00:00').toLocaleDateString('th-TH',{day:'numeric',month:'short'})}</span><b>${(data.days[k]||[]).length}/5</b></div>`).join(''):'<p class="muted">ยังไม่มีประวัติ เริ่มทำภารกิจวันนี้ได้เลย</p>';
+}
+function toggleTask(k,i,v){let a=data.days[k]||[];a=v?[...new Set([...a,i])]:a.filter(x=>x!==i);data.days[k]=a;save();render()}
+function saveJournal(){let k=dateFor(dayIndex());data.journal[k]={good:good.value,hard:hard.value,tomorrow:tomorrow.value};save();saveMsg.textContent='บันทึกแล้ว ✓';setTimeout(()=>saveMsg.textContent='',1800)}
+function showTab(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');}
+function changeStart(){let v=startDate.value;if(!v)return alert('กรุณาเลือกวันที่');data.start=v;save();render();alert('บันทึกวันเริ่มต้นแล้ว')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='grit-90-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.start||!x.days)throw 0;data=x;save();render();alert('นำเข้าข้อมูลสำเร็จ')}catch(_){alert('ไฟล์ไม่ถูกต้อง')}};r.readAsText(f)}
+function resetData(){if(confirm('ยืนยันลบข้อมูลทั้งหมด? ไม่สามารถกู้คืนได้')){data={start:localDate(),days:{},journal:{}};save();render()}}
+if('serviceWorker'in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+render();
+</script>
+</body></html>
